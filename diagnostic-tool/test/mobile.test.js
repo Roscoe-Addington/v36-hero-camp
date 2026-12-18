@@ -22,10 +22,13 @@ test('pages scale to the device width', async () => {
 
 test('stylesheet: 16px text in fields (no zoom on iPad) and 44px touch targets', () => {
   const css = read('public/style.css');
-  const fieldRule = css.match(/input:not\(\[type='radio'\]\),\s*select \{[^}]*\}/)[0];
+  const fieldRule = css.match(/input:not\(\[type='radio'\]\):not\(\[type='checkbox'\]\),\s*select \{[^}]*\}/)[0];
   assert.match(fieldRule, /font: inherit/, 'fields use the 16px body text');
   assert.match(fieldRule, /min-height: 2\.75rem/);
   assert.match(css.match(/\.choice \{[^}]*\}/)[0], /min-height: 2\.75rem/);
+  // Checkboxes and radio buttons are a fixed small size, not styled as text
+  // fields; the 44px .choice box around them is the tap target.
+  assert.match(css.match(/input\[type='checkbox'\],\s*input\[type='radio'\] \{[^}]*\}/)[0], /width: 1\.1rem/);
   assert.match(css.match(/button,\s*\.button \{[^}]*\}/)[0], /min-height: 2\.75rem/);
   assert.match(css, /@media \(pointer: coarse\)/);
   assert.match(css, /-webkit-text-size-adjust: 100%/);
