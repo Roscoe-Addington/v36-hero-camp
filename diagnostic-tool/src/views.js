@@ -87,7 +87,10 @@ export function layout({ title, clinician, body, language = 'en', patientLanguag
   </head>
   <body>
     <header class="topbar">
-      <span class="brand">${APP_NAME}</span>
+      <div class="topbar-start">
+        <span class="brand">${APP_NAME}</span>
+        ${clinician && !patientLanguage ? clinicianLanguageSwitch(t, clinician) : ''}
+      </div>
       ${clinician
         ? html`<nav>
             <a href="/clinician">${t('Patients')}</a>
@@ -100,7 +103,6 @@ export function layout({ title, clinician, body, language = 'en', patientLanguag
             ${patientLanguage ? '' : html`<form method="get" action="/clinician/disorders" class="inline topsearch" role="search">
               <input name="q" type="search" maxlength="80" aria-label="${t('Search for a disorder')}" placeholder="${t('Search disorders')}" />
             </form>`}
-            ${patientLanguage ? '' : clinicianLanguageSwitch(t, clinician)}
             <form method="post" action="/logout" class="inline"><button class="link">${t('Log out ({name})', { name: clinician.name })}</button></form>
           </nav>`
         : ''}

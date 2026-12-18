@@ -58,18 +58,56 @@ main {
 .brand {
   font-weight: 600;
 }
-/* The clinician's language: "English | Svenska", the current one marked. */
+/* Left side of the top bar: the app's name and the clinician's language. */
+.topbar-start {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* The clinician's language: a small "EN | SV"-sized pill, the current one marked. */
 .lang-choice {
   display: inline-flex;
   align-items: center;
-  margin-right: 1rem;
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 999px;
   overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.4;
 }
-.lang-choice > * {
-  padding: 0.15rem 0.7rem;
+.lang-choice > .current,
+.lang-choice > button.link {
+  min-height: 0;
+  padding: 0.05rem 0.55rem;
   margin: 0 !important;
+}
+/* Links, the search box and "Log out" on one row that wraps when narrow. */
+.topbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.25rem;
+}
+/* With a mouse, "Log out" is as compact as the links; touch screens keep
+   the 44px tap size (see the pointer: coarse rules below). */
+@media (pointer: fine) {
+  .topbar nav .link {
+    min-height: 0;
+  }
+}
+/* The disorder search in the top bar: a slim box, not a full-width field.
+   The text stays 16px so iPhone/iPad Safari does not zoom in on tap. */
+.topsearch {
+  margin-right: 1rem;
+}
+.topsearch input[type='search'] {
+  display: inline-block;
+  width: 11rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  line-height: 1.4;
 }
 .lang-choice .current {
   background: #fff;
